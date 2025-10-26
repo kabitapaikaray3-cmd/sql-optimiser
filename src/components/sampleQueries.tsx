@@ -1,0 +1,97 @@
+export const sampleQueries = [
+  // 1–10: Redundant OR conditions
+  "SELECT * FROM employees WHERE salary > 20000 OR salary > 10000",
+  "SELECT * FROM products WHERE price > 500 OR price > 100",
+  "SELECT * FROM users WHERE age > 30 OR age > 18",
+  "SELECT * FROM orders WHERE total > 1000 OR total > 500",
+  "SELECT * FROM customers WHERE created_at >= '2020-01-01' OR created_at >= '2019-01-01'",
+  "SELECT * FROM invoices WHERE amount > 800 OR amount > 200",
+  "SELECT * FROM projects WHERE budget > 100000 OR budget > 50000",
+  "SELECT * FROM payments WHERE payment_date >= '2024-01-01' OR payment_date >= '2023-01-01'",
+  "SELECT * FROM tasks WHERE priority = 'High' OR priority = 'High'",
+  "SELECT * FROM subscriptions WHERE expiry_date > '2025-01-01' OR expiry_date > '2024-01-01'",
+
+  // 11–20: Duplicate equality checks
+  "SELECT * FROM employees WHERE department = 'HR' OR department = 'HR'",
+  "SELECT * FROM products WHERE category = 'Electronics' OR category = 'Electronics'",
+  "SELECT * FROM orders WHERE status = 'pending' OR status = 'pending'",
+  "SELECT * FROM customers WHERE city = 'New York' OR city = 'New York'",
+  "SELECT * FROM users WHERE country = 'India' OR country = 'India'",
+  "SELECT * FROM invoices WHERE type = 'Credit' OR type = 'Credit'",
+  "SELECT * FROM employees WHERE designation = 'Manager' OR designation = 'Manager'",
+  "SELECT * FROM meetings WHERE location = 'London' OR location = 'London'",
+  "SELECT * FROM shipments WHERE region = 'West' OR region = 'West'",
+  "SELECT * FROM tickets WHERE priority = 'Low' OR priority = 'Low'",
+
+  // 21–30: Overly verbose IN clauses
+  "SELECT * FROM employees WHERE department IN ('Sales', 'Sales', 'HR')",
+  "SELECT * FROM products WHERE category IN ('Electronics', 'Electronics', 'Books')",
+  "SELECT * FROM users WHERE role IN ('Admin', 'Admin', 'User')",
+  "SELECT * FROM orders WHERE status IN ('pending', 'pending', 'completed')",
+  "SELECT * FROM invoices WHERE type IN ('Credit', 'Credit', 'Debit')",
+  "SELECT * FROM customers WHERE city IN ('Delhi', 'Delhi', 'Mumbai')",
+  "SELECT * FROM shipments WHERE region IN ('North', 'North', 'South')",
+  "SELECT * FROM meetings WHERE location IN ('Paris', 'Paris', 'Berlin')",
+  "SELECT * FROM tasks WHERE priority IN ('High', 'High', 'Medium')",
+  "SELECT * FROM tickets WHERE severity IN ('Critical', 'Critical', 'Major')",
+
+  // 31–40: Redundant boolean conditions
+  "SELECT * FROM orders WHERE (status = 'shipped' OR status = 'shipped') AND total > 100",
+  "SELECT * FROM employees WHERE (salary > 30000 AND salary > 30000) OR department = 'IT'",
+  "SELECT * FROM customers WHERE (email LIKE '%@gmail.com%' OR email LIKE '%@gmail.com%')",
+  "SELECT * FROM products WHERE (category = 'Toys' OR category = 'Toys') AND price > 50",
+  "SELECT * FROM users WHERE (active = 1 OR active = 1) AND role = 'Member'",
+  "SELECT * FROM shipments WHERE (region = 'East' AND region = 'East') OR status = 'delayed'",
+  "SELECT * FROM tasks WHERE (priority = 'Low' OR priority = 'Low') AND assigned_to IS NOT NULL",
+  "SELECT * FROM tickets WHERE (status = 'open' OR status = 'open') OR severity = 'Major'",
+  "SELECT * FROM invoices WHERE (amount > 500 AND amount > 500) OR type = 'Debit'",
+  "SELECT * FROM projects WHERE (budget > 20000 AND budget > 20000) OR status = 'Active'",
+
+  // 41–50: Nested unnecessary parentheses
+  "SELECT * FROM users WHERE (age > 18 OR age > 18) AND (status = 'active' OR status = 'active')",
+  "SELECT * FROM products WHERE (price > 100 OR price > 100) AND (category = 'Electronics' OR category = 'Electronics')",
+  "SELECT * FROM orders WHERE (total > 500 AND total > 500) OR (status = 'completed' OR status = 'completed')",
+  "SELECT * FROM employees WHERE (department = 'Sales' OR department = 'Sales') AND (salary > 20000 OR salary > 20000)",
+  "SELECT * FROM customers WHERE (city = 'London' OR city = 'London') AND (phone IS NOT NULL OR phone IS NOT NULL)",
+  "SELECT * FROM shipments WHERE (region = 'North' OR region = 'North') OR (region = 'South' OR region = 'South')",
+  "SELECT * FROM tasks WHERE (priority = 'High' OR priority = 'High') AND (status = 'open' OR status = 'open')",
+  "SELECT * FROM tickets WHERE (severity = 'Critical' OR severity = 'Critical') AND (status = 'open' OR status = 'open')",
+  "SELECT * FROM invoices WHERE (amount > 1000 OR amount > 1000) AND (type = 'Credit' OR type = 'Credit')",
+  "SELECT * FROM meetings WHERE (location = 'Paris' OR location = 'Paris') AND (time > '10:00' OR time > '09:00')",
+
+  // 51–60: Illogical mixed conditions
+  "SELECT * FROM employees WHERE salary > 5000 OR salary > 100",
+  "SELECT * FROM products WHERE stock > 50 OR stock > 10",
+  "SELECT * FROM users WHERE last_login > '2024-01-01' OR last_login > '2023-01-01'",
+  "SELECT * FROM orders WHERE delivery_date >= '2025-01-01' OR delivery_date >= '2024-01-01'",
+  "SELECT * FROM customers WHERE loyalty_points > 100 OR loyalty_points > 10",
+  "SELECT * FROM employees WHERE hire_date > '2023-01-01' OR hire_date > '2022-01-01'",
+  "SELECT * FROM invoices WHERE amount > 10000 OR amount > 1000",
+  "SELECT * FROM tickets WHERE created_at >= '2024-06-01' OR created_at >= '2024-01-01'",
+  "SELECT * FROM projects WHERE deadline > '2025-01-01' OR deadline > '2024-01-01'",
+  "SELECT * FROM payments WHERE amount > 2000 OR amount > 500",
+
+  // 61–70: Duplicate LIKE conditions
+  "SELECT * FROM customers WHERE email LIKE '%gmail%' OR email LIKE '%gmail%'",
+  "SELECT * FROM users WHERE name LIKE 'John%' OR name LIKE 'John%'",
+  "SELECT * FROM products WHERE description LIKE '%laptop%' OR description LIKE '%laptop%'",
+  "SELECT * FROM employees WHERE title LIKE '%Manager%' OR title LIKE '%Manager%'",
+  "SELECT * FROM orders WHERE notes LIKE '%urgent%' OR notes LIKE '%urgent%'",
+  "SELECT * FROM tasks WHERE details LIKE '%meeting%' OR details LIKE '%meeting%'",
+  "SELECT * FROM shipments WHERE remarks LIKE '%fragile%' OR remarks LIKE '%fragile%'",
+  "SELECT * FROM invoices WHERE reference LIKE '%2024%' OR reference LIKE '%2024%'",
+  "SELECT * FROM tickets WHERE summary LIKE '%error%' OR summary LIKE '%error%'",
+  "SELECT * FROM projects WHERE description LIKE '%migration%' OR description LIKE '%migration%'",
+
+  // 71–80: Mixed redundant IN + OR
+  "SELECT * FROM employees WHERE department IN ('HR', 'HR') OR department = 'HR'",
+  "SELECT * FROM products WHERE category IN ('Books', 'Books') OR category = 'Books'",
+  "SELECT * FROM users WHERE role IN ('Admin', 'Admin') OR role = 'Admin'",
+  "SELECT * FROM orders WHERE status IN ('completed', 'completed') OR status = 'completed'",
+  "SELECT * FROM invoices WHERE type IN ('Debit', 'Debit') OR type = 'Debit'",
+  "SELECT * FROM customers WHERE city IN ('Paris', 'Paris') OR city = 'Paris'",
+  "SELECT * FROM tasks WHERE priority IN ('Low', 'Low') OR priority = 'Low'",
+  "SELECT * FROM tickets WHERE severity IN ('Major', 'Major') OR severity = 'Major'",
+  "SELECT * FROM shipments WHERE region IN ('East', 'East') OR region = 'East'",
+  "SELECT * FROM meetings WHERE location IN ('Berlin', 'Berlin') OR location = 'Berlin'"
+];
