@@ -20,11 +20,11 @@ export const projectData = {
     { week: "1-2", task: "Literature Review", deliverable: "Understanding of current SQL optimization techniques", status: "completed" },
     { week: "2-4", task: "Problem Definition", deliverable: "Clear problem statement and objectives", status: "completed" },
     { week: "5-6", task: "System Design", deliverable: "Detailed design document", status: "completed" },
-    { week: "7-10", task: "Implementation", deliverable: "Functional prototype", status: "in-progress" },
-    { week: "10-12", task: "Testing", deliverable: "Performance results", status: "not-started" },
-    { week: "13-14", task: "Analysis", deliverable: "Insights and limitations", status: "not-started" },
-    { week: "15", task: "Draft Compilation", deliverable: "First dissertation draft", status: "not-started" },
-    { week: "16", task: "Finalization", deliverable: "Final dissertation", status: "not-started" }
+    { week: "7-10", task: "Implementation", deliverable: "Functional prototype", status: "completed" },
+    { week: "10-12", task: "Testing", deliverable: "Performance results", status: "completed" },
+    { week: "13-14", task: "Analysis", deliverable: "Insights and limitations", status: "completed" },
+    { week: "15", task: "Draft Compilation", deliverable: "First dissertation draft", status: "completed" },
+    { week: "16", task: "Finalization", deliverable: "Final dissertation", status: "in-progress" }
   ],
   architecture: {
     components: [
